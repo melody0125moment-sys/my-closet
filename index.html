@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My Closet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sp.css" media="screen and (max-width: 639px)">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">My Closet</h1>
+      <button id="reload-btn" class="icon-btn" title="最新データに更新">↻</button>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="items">アイテム一覧</button>
+      <button class="tab-btn" data-tab="coords">コーデ一覧</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ローディング表示 -->
+    <div id="loading" class="loading-box">
+      <div class="spinner"></div>
+      <p>クローゼットを読み込み中...</p>
+    </div>
+
+    <!-- エラー表示 -->
+    <div id="error-box" class="error-box hidden"></div>
+
+    <!-- ==================== アイテム一覧タブ（初期表示） ==================== -->
+    <section id="tab-items" class="tab-content active">
+      <div class="filter-card">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label>アイテムID</label>
+            <input type="text" id="item-search-id" placeholder="例: T001">
+          </div>
+          <div class="form-group">
+            <label>場所</label>
+            <select id="item-search-location">
+              <option value="">すべて</option>
+              <option value="居住地">居住地</option>
+              <option value="実家">実家</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>カテゴリ</label>
+            <select id="item-search-category">
+              <option value="">すべて</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ブランド</label>
+            <input type="text" id="item-search-brand" placeholder="ブランド名を入力">
+          </div>
+          <div class="form-group form-group-full">
+            <label>季節（複数選択可）</label>
+            <div class="season-chips" id="item-season-chips">
+              <label class="chip"><input type="checkbox" value="春"><span>春</span></label>
+              <label class="chip"><input type="checkbox" value="夏"><span>夏</span></label>
+              <label class="chip"><input type="checkbox" value="秋"><span>秋</span></label>
+              <label class="chip"><input type="checkbox" value="冬"><span>冬</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-row">
+          <button id="item-search-btn" class="btn btn-accent btn-item-search">🔍 検索して一覧表示</button>
+          <button id="item-reset-btn" class="btn btn-outline btn-item-reset">リセット</button>
+        </div>
+      </div>
+
+      <div id="item-initial-guide" class="loading-box" style="padding: 36px 16px;">
+        <p>条件を選んで「🔍 検索して一覧表示」を押すと<br>アイテムが表示されます（条件なしなら全件表示）</p>
+      </div>
+
+      <div id="item-result-area" class="hidden">
+        <div class="result-meta">
+          <span id="item-count">0件</span>
+        </div>
+        <div id="item-grid" class="card-grid item-grid-cols"></div>
+        <button id="item-more-btn" class="btn btn-more hidden">もっと見る</button>
+      </div>
+    </section>
+
+    <!-- ==================== コーデ一覧タブ ==================== -->
+    <section id="tab-coords" class="tab-content">
+      <div class="filter-card">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label>使用アイテムID</label>
+            <input type="text" id="coord-search-id" placeholder="例: T005, SK001">
+          </div>
+          <div class="form-group">
+            <label>服の場所</label>
+            <select id="coord-search-cloth-loc">
+              <option value="">すべて</option>
+              <option value="居住地">居住地</option>
+              <option value="実家">実家</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>小物の場所</label>
+            <select id="coord-search-acc-loc">
+              <option value="">すべて</option>
+              <option value="居住地">居住地</option>
+              <option value="実家">実家</option>
+            </select>
+          </div>
+          <div class="form-group form-group-full">
+            <label>季節（複数選択可）</label>
+            <div class="season-chips" id="coord-season-chips">
+              <label class="chip"><input type="checkbox" value="春"><span>春</span></label>
+              <label class="chip"><input type="checkbox" value="夏"><span>夏</span></label>
+              <label class="chip"><input type="checkbox" value="秋"><span>秋</span></label>
+              <label class="chip"><input type="checkbox" value="冬"><span>冬</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="coord-search-btn" class="btn btn-accent btn-equal">🔍 検索一覧</button>
+          <button id="coord-random-btn" class="btn btn-sub-accent btn-equal">🎲 ランダム提案</button>
+          <button id="coord-reset-btn" class="btn btn-outline btn-reset">リセット</button>
+        </div>
+      </div>
+
+      <!-- ランダム提案結果エリア -->
+      <div id="random-result-box" class="random-box hidden">
+        <div class="random-header">
+          <span>✨ 今日のピックアップコーデ</span>
+          <button id="random-close-btn" class="close-small">×</button>
+        </div>
+        <div id="random-card-slot"></div>
+      </div>
+
+      <div id="coord-initial-guide" class="loading-box" style="padding: 36px 16px;">
+        <p>条件を選んで「🔍 検索一覧」または<br>「🎲 ランダム提案」を押してください</p>
+      </div>
+
+      <div id="coord-result-area" class="hidden">
+        <div class="result-meta">
+          <span id="coord-count">0件</span>
+          <span id="coord-active-filter" class="filter-badge hidden"></span>
+        </div>
+        <div id="coord-grid" class="card-grid"></div>
+        <button id="coord-more-btn" class="btn btn-more hidden">もっと見る</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 詳細モーダル ==================== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <button id="modal-close-btn" class="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

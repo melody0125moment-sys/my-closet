@@ -1,0 +1,76 @@
+/* スマホ用スタイル（639px以下） */
+.container {
+  padding: 12px;
+}
+
+/* コーデ検索カードをスマホでは全幅＆1列にして潰れ防止 */
+#tab-coords .filter-card {
+  width: 100%;
+  padding: 14px;
+}
+
+.filter-grid,
+#tab-coords .filter-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.form-group label {
+  white-space: nowrap;
+}
+
+/* ボタン配置（スマホ） */
+.action-row {
+  flex-direction: column;
+  gap: 8px;
+}
+
+#tab-items .action-row {
+  justify-content: stretch;
+}
+
+#tab-items .btn-accent,
+#tab-items .btn-outline,
+#tab-coords .btn-equal,
+#tab-coords .btn-reset {
+  flex: none;
+  width: 100%;
+}
+
+/* アイテムカード：場所とカテゴリを行分けして変な改行を防止 */
+.card-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.item-grid-cols {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.card-body {
+  padding: 7px 8px;
+}
+
+.card-sub {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.card-sub .tag {
+  margin-right: 0;
+}
+
+/* モーダル（スマホは下からシート表示） */
+.modal-overlay {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.modal-sheet {
+  border-radius: 18px 18px 0 0;
+  padding: 18px 14px 28px;
+}
